@@ -43,7 +43,7 @@ Every `source.html` already carries the metadata the pages lack: `description`, 
 
 ## Design
 
-A new module `tools/html2md/html2md/optimize.py`, run as `python -m html2md.optimize <batch dirs> --out <dir>`.
+A new module `html2md/optimize.py`, run as `python -m html2md.optimize <batch dirs> --out <dir>`.
 It reads each `page.md` with its `source.html`, and makes three outputs.
 
 ### 1. Enriched pages (`pages/<slug>.md`)

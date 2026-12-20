@@ -4,9 +4,16 @@ Converts web pages to markdown for LLM use, keeping what markdown usually gets
 wrong. Every step is a fixed rule: there are no LLM calls, and the same page
 always gives the same output.
 
+I built it to turn Microsoft Learn's compliance and security documentation
+(Purview, Defender, Entra, Intune, and the US healthcare and financial-services
+guidance) into a markdown knowledge base: more than 5,000 pages so far, each
+checked automatically against its source. The plan and run log are in
+[`notes/`](notes/). Converted pages are not committed here; the content belongs
+to its publishers.
+
 ```bash
-source ~/AIstudies/bin/activate        # this repo's venv (see CLAUDE.md)
-uv pip install -e tools/html2md
+uv venv && source .venv/bin/activate
+uv pip install -e .
 python -m html2md https://example.org/page          # -> data/web/<slug>/
 python -m html2md saved.html --base-url https://example.org/page --stdout
 ```
@@ -96,8 +103,8 @@ single-dollar math). The CLI flags `--main-selector`, `--remove` and
 ## Tests
 
 ```bash
-uv pip install -e "tools/html2md[test]"
-cd tools/html2md && python -m pytest -q
+uv pip install -e ".[test]"
+python -m pytest -q
 ```
 
 The fixtures are synthetic pages that copy real sites' math markup (MathJax 2/3,

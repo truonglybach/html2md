@@ -1,20 +1,18 @@
 ---
 name: web-to-markdown
-description: Save a web page as markdown for later LLM use, keeping math, code, complex tables and footnotes intact, with the original HTML archived beside it. Use when the user asks to save, capture, clip, archive or convert a web page or URL to markdown, or to add a page to their notes or sources. Runs a deterministic converter (tools/html2md); no model calls are needed for the conversion itself.
+description: Save a web page as markdown for later LLM use, keeping math, code, complex tables and footnotes intact, with the original HTML archived beside it. Use when the user asks to save, capture, clip, archive or convert a web page or URL to markdown, or to add a page to their notes or sources. Runs a deterministic converter (the html2md package in this repo); no model calls are needed for the conversion itself.
 ---
 
 # Web page to markdown
 
-The converter in `tools/html2md` does all the work with fixed rules. Your job is
+The converter in this repo (`html2md/`) does all the work with fixed rules. Your job is
 to run it, read its verdict, and only look at content yourself when a check
 fails and the fixes below don't help.
 
 ## Run it
 
-The converter lives in the repo's default venv, **AIstudies** (`~/AIstudies`),
-which cloud sessions build and activate automatically (see `CLAUDE.md`). If
-`echo $VIRTUAL_ENV` is empty, run `source ~/AIstudies/bin/activate` first. If
-`python -c "import html2md"` fails, run `uv pip install -e tools/html2md`.
+Run it from the repo root in a virtual environment. If
+`python -c "import html2md"` fails, run `uv pip install -e .`.
 
 ```bash
 python -m html2md URL [URL ...]   # writes data/web/<slug>/{source.html,page.md,report.json}
@@ -37,7 +35,7 @@ front matter and `report.json`:
 | Check that failed | Likely cause | Fix (no model needed) |
 |---|---|---|
 | `page` (challenge or error page) | The site served a bot check, login or error | `--render`, or find another source for the same content |
-| `page` warning (few words), `coverage`, `cleaning`, `structure` (headings) | The main content was mis-identified or over-cleaned | Rerun with `--main-selector "CSS"` and/or `--remove "CSS"`; if it works, add the site to `tools/html2md/html2md/profiles.py` |
+| `page` warning (few words), `coverage`, `cleaning`, `structure` (headings) | The main content was mis-identified or over-cleaned | Rerun with `--main-selector "CSS"` and/or `--remove "CSS"`; if it works, add the site to `html2md/profiles.py` |
 | `math` (invisible characters) or `latex` "mathjax3 without source" | Math exists only as rendered output; no TeX or MathML in the HTML | Don't use `--render` on this site (rendering discards the TeX source); look for the page's PDF or LaTeX source instead |
 | `latex` (unbalanced braces etc.) | The site's own TeX is malformed | Usually leave it; tell the user which expression |
 | Text in `$...$` not picked up as math | Site writes inline math with single dollars | `--dollar-math` (off by default because of prices) |

@@ -2,7 +2,7 @@
 
 *Built with Claude (Claude Code), December 2026. The design decisions are mine
 from our discussion; Claude wrote the code and tests. Everything here describes
-`tools/html2md/` and the `web-to-markdown` skill in `.claude/skills/`.*
+`html2md/` and the `web-to-markdown` skill in `.claude/skills/`.*
 
 ## Why this exists
 
@@ -158,7 +158,7 @@ Drive's connector rejects uploads over about 7 MB. That's why `chunks.jsonl` and
 
 ## Where things live
 
-- **Code and skill:** this repo (`tools/html2md/`, `.claude/skills/web-to-markdown/`).
+- **Code and skill:** this repo (`html2md/`, `.claude/skills/web-to-markdown/`).
 - **Converted pages:** Google Drive, `web-to-markdown/`, one folder per batch. Each
   folder holds the `.md` pages plus a `.tar.gz` with the original HTML and the
   check reports. They are kept out of git because this repo is public and the
@@ -168,12 +168,12 @@ Drive's connector rejects uploads over about 7 MB. That's why `chunks.jsonl` and
 
 ## Usage
 
-In the repo's AIstudies venv (cloud sessions install and activate it automatically):
+From the repo root, in a virtual environment:
 
 ```bash
-uv pip install -e "tools/html2md[test]"  # only if it isn't installed yet
-python -m html2md URL [URL ...]          # writes data/web/<slug>/
-cd tools/html2md && python -m pytest -q  # tests
+uv pip install -e ".[test]"       # only if it isn't installed yet
+python -m html2md URL [URL ...]   # writes data/web/<slug>/
+python -m pytest -q               # tests
 ```
 
 Ask Claude to "save this page as markdown" and the skill runs the converter,

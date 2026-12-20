@@ -1,8 +1,8 @@
 # Compliance docs roadmap (Microsoft Learn → markdown)
 
 Which Microsoft Learn doc sets to convert next for the compliance knowledge base, after
-Microsoft Purview. Converted pages go to Google Drive, never into git (see `README.md`),
-using the converter in `tools/html2md` (see `web-to-markdown-converter.md`).
+Microsoft Purview. Converted pages go to Google Drive, never into git (see `web-to-markdown-converter.md`),
+using the converter in this repo (details in `web-to-markdown-converter.md`).
 
 Source: the product list at <https://learn.microsoft.com/en-us/docs/>. Page counts are
 entries in each doc set's table of contents, measured 2026-12-14. Some entries point into
